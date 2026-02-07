@@ -1,0 +1,653 @@
+/* Reset */
+body {
+
+    margin: 0;
+    font-family: Arial, sans-serif;
+   
+
+  background: radial-gradient(
+        circle at center,
+        rgba(120, 0, 40, 0.95) 0%,
+        rgba(80, 0, 25, 0.9) 50%,
+        rgba(40, 0, 15, 0.8) 75%,
+        rgba(0, 0, 0, 0.6) 92%,
+        #000 100%
+    );
+
+    background-attachment: fixed; /* important */
+
+
+     background-size: 200% 200%;
+    animation: subtleShift 15s ease-in-out infinite alternate;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background: radial-gradient(
+        circle at center,
+        transparent 40%,
+        rgba(0, 0, 0, 0.4) 65%,
+        rgba(0, 0, 0, 0.8) 85%,
+        #000 100%
+    );
+
+    z-index: 999;
+}
+
+.background-effects {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ⭐ Subtle Star Field */
+
+
+.star-field {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(rgba(255,255,255,0.8) 1px, transparent 1px),
+        radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 80px 80px, 120px 120px;
+    background-position: 0 0, 40px 60px;
+    opacity: 0.85;
+}
+
+
+
+/* 🌠 Shooting Stars Container */
+.shooting-stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+/* Individual Shooting Stars */
+.shoot {
+    position: absolute;
+    width: 120px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        rgba(255,255,255,0.9),
+        rgba(255,255,255,0.6),
+        transparent
+    );
+
+    border-radius: 50px;
+    filter: drop-shadow(0 0 6px white);
+
+    opacity: 0;
+    animation: shootMove 4s linear infinite;
+}
+
+
+
+/* Random positions */
+.shoot:nth-child(1) {
+    top: 10%;
+    left: 5%;
+    animation: shoot1 4s linear infinite;
+}
+
+.shoot:nth-child(2) {
+    top: 70%;
+    left: 80%;
+    animation: shoot2 5s linear infinite;
+}
+
+.shoot:nth-child(3) {
+    top: 30%;
+    left: 90%;
+    animation: shoot3 3.5s linear infinite;
+}
+
+.shoot:nth-child(4) {
+    top: 85%;
+    left: 15%;
+    animation: shoot4 6s linear infinite;
+}
+
+.shoot:nth-child(5) {
+    top: 50%;
+    left: 50%;
+    animation: shoot5 4.5s linear infinite;
+}
+
+
+
+/* HERO SECTION */
+.hero {
+    position: relative;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+     position: relative;
+    z-index: 2;
+
+    /* solid black base */
+}
+
+/* Animated Wine Center Layer */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+   
+
+
+    animation: pulseBackground 10s ease-in-out infinite alternate;
+}
+
+.message-section {
+
+    position: relative;
+     padding: 50px 10% 120px;
+     margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+     position: relative;
+    z-index: 2;
+
+   
+}
+.memories-title {
+    margin-bottom: 50px;
+}
+
+.message-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+  
+    animation: pulseBackground 10s ease-in-out infinite alternate;
+}
+
+/* Glass Rectangle */
+.glass-box {
+   
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    padding: 40px 50px;
+
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    box-shadow: 
+        0 0 30px rgba(255, 0, 120, 0.15),
+        inset 0 0 20px rgba(255, 255, 255, 0.05);
+
+    font-family: 'Times new roman', serif;  /* 👈 ADD THIS */
+    font-weight: 500; 
+    color: #f1eaea;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+
+/* CONTENT CENTERING */
+.content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    color: #eae2e2;
+
+    opacity: 0;
+    transform: scale(0.85);
+    animation: reveal 1.5s ease-out forwards;
+}
+
+/* HEADINGS */
+h2 {
+    font-size: clamp(24px, 4vw, 60px);
+    letter-spacing: 8px;
+    margin: 10px 0;
+}
+
+h1 {
+    font-size: clamp(28px, 5vw, 70px);
+    letter-spacing: 6px;
+    margin: 10px 0;
+    text-shadow: 0 0 20px rgba(255, 0, 120, 0.4);
+}
+
+/* SCROLL TEXT */
+.scroll-text {
+    margin-top: 25px;
+    font-size: clamp(14px, 1.1vw, 18px);
+    opacity: 0.8;
+}
+
+/* IMAGE WRAPPER */
+.image-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 40px;
+}
+
+/* GLOWING AURA */
+.image-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 480px;
+    height: 480px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+        circle,
+        rgba(255, 0, 120, 0.45) 0%,
+        rgba(255, 0, 120, 0.2) 40%,
+        transparent 70%
+    );
+    filter: blur(40px);
+    z-index: -1;
+
+    animation: pulseGlow 6s ease-in-out infinite;
+}
+
+/* PROFILE IMAGE */
+.profile-pic {
+    width: 300px;
+    height: 300px;
+    max-width: 35vw;
+    max-height: 35vw;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    opacity: 0;
+
+    animation:
+        revealImage 1.2s ease-out forwards,
+        float 4s ease-in-out infinite;
+
+    animation-delay: 0.6s, 1.8s;
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes revealImage {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes float {
+    0%   { transform: translateY(0) scale(1); }
+    50%  { transform: translateY(-12px) scale(1); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes pulseGlow {
+    0%   { transform: translate(-50%, -50%) scale(1); }
+    50%  { transform: translate(-50%, -50%) scale(1.08); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes pulseBackground {
+    0% {
+        transform: scale(1);
+        opacity: 0.95;
+    }
+    100% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+}
+
+@keyframes subtleShift {
+    0% { background-position: 50% 50%; }
+    100% { background-position: 55% 45%; }
+}
+
+
+.shoot:nth-child(1) {
+    top: 20%;
+    left: -10%;
+    animation: shoot1 3s linear infinite;
+}
+
+.shoot:nth-child(2) {
+    top: 70%;
+    left: 110%;
+    animation: shoot2 4s linear infinite;
+}
+
+.shoot:nth-child(3) {
+    top: 10%;
+    left: 50%;
+    animation: shoot3 3.5s linear infinite;
+}
+
+@keyframes shoot1 {
+    0% {
+        transform: translate(0,0) rotate(20deg);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    100% {
+        transform: translate(120vw, 40vh) rotate(20deg);
+        opacity: 0;
+    }
+}
+
+@keyframes shoot2 {
+    0% {
+        transform: translate(0,0) rotate(-25deg);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    100% {
+        transform: translate(-120vw, 60vh) rotate(-25deg);
+        opacity: 0;
+    }
+}
+
+@keyframes shoot3 {
+    0% {
+        transform: translate(0,0) rotate(40deg);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    100% {
+        transform: translate(80vw, -80vh) rotate(40deg);
+        opacity: 0;
+    }
+}
+
+
+
+
+
+
+
+
+
+/* Random positions + delays */
+.shoot:nth-child(1)  { top: 10%; left: -20%; animation-delay: 0s; }
+.shoot:nth-child(2)  { top: 30%; left: 110%; animation-delay: 1s; }
+.shoot:nth-child(3)  { top: 50%; left: -25%; animation-delay: 2s; }
+.shoot:nth-child(4)  { top: 70%; left: 120%; animation-delay: 3s; }
+.shoot:nth-child(5)  { top: 20%; left: 40%; animation-delay: 4s; }
+.shoot:nth-child(6)  { top: 80%; left: -15%; animation-delay: 5s; }
+.shoot:nth-child(7)  { top: 60%; left: 90%; animation-delay: 6s; }
+.shoot:nth-child(8)  { top: 15%; left: 70%; animation-delay: 7s; }
+.shoot:nth-child(9)  { top: 45%; left: -30%; animation-delay: 8s; }
+.shoot:nth-child(10) { top: 75%; left: 100%; animation-delay: 9s; }
+
+
+
+@keyframes shootMove {
+    0% {
+        transform: translate(0,0) rotate(25deg);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    100% {
+        transform: translate(130vw, 80vh) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+/* Reverse direction for half */
+.shoot:nth-child(even) {
+    animation-name: shootReverse;
+}
+
+@keyframes shootReverse {
+    0% {
+        transform: translate(0,0) rotate(-30deg);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    100% {
+        transform: translate(-130vw, 80vh) rotate(-30deg);
+        opacity: 0;
+    }
+}
+
+
+.twinkle-stars {
+    position: absolute;
+    inset: 0;
+}
+
+.twinkle {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    opacity: 0;
+
+    animation: sparkle 1.5s ease-in-out infinite;
+}
+
+/* Create sparkle cross */
+.twinkle::before,
+.twinkle::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 2px;
+    height: 14px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        #ffd700,
+        #fffacd,
+        #ffd700,
+        transparent
+    );
+    transform: translate(-50%, -50%);
+    border-radius: 2px;
+    filter: drop-shadow(0 0 6px #ffd700);
+}
+
+.twinkle::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+
+/* Yellow shining stars */
+.twinkle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(circle, #f8cf01, #ffae00, transparent);
+    border-radius: 50%;
+    opacity: 0;
+  
+    animation: twinkle 1.5s ease-in-out infinite;
+}
+
+/* Different locations + staggered delays */
+.twinkle:nth-child(1) { top: 15%; left: 20%; animation-delay: 0s; }
+.twinkle:nth-child(2) { top: 30%; left: 75%; animation-delay: 0.3s; }
+.twinkle:nth-child(3) { top: 60%; left: 40%; animation-delay: 0.6s; }
+.twinkle:nth-child(4) { top: 75%; left: 15%; animation-delay: 0.9s; }
+.twinkle:nth-child(5) { top: 45%; left: 85%; animation-delay: 1.2s; }
+.twinkle:nth-child(6) { top: 20%; left: 50%; animation-delay: 1.5s; }
+.twinkle:nth-child(7) { top: 80%; left: 65%; animation-delay: 1.8s; }
+
+/* Twinkle animation */
+.twinkle-stars {
+    position: absolute;
+    inset: 0;
+}
+
+/* Sparkle container */
+.twinkle {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    opacity: 0;
+
+    animation: sparkle 1.6s ease-in-out infinite;
+}
+
+/* 4-point sparkle */
+.twinkle::before,
+.twinkle::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 2px;
+    height: 14px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        #ffd700,
+        #fffacd,
+        #ffd700,
+        transparent
+    );
+    transform: translate(-50%, -50%);
+    border-radius: 2px;
+    filter: drop-shadow(0 0 6px #ffd700);
+}
+
+.twinkle::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+/* Twinkle animation */
+@keyframes sparkle {
+    0%   { opacity: 0; transform: scale(0.5); }
+    50%  { opacity: 1; transform: scale(1.2); }
+    100% { opacity: 0; transform: scale(0.5); }
+}
+
+
+
+.memories-section {
+    padding: 120px 10%;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.memories-title {
+     font-family: Arial, sans-serif;
+    font-weight: 700;
+    font-size: 2.4rem;
+    letter-spacing: 6px;
+    margin-bottom: 70px;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255, 0, 120, 0.4);
+}
+
+.memories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+
+
+
+.memory {
+    overflow: hidden;
+    border-radius: 20px;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.memory img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.memory:hover img {
+    transform: scale(1.08);
+}
+
+.memory:hover {
+    box-shadow: 0 0 30px rgba(255, 0, 120, 0.4);
+    transform: translateY(-8px);
+}
+
+
+@media (max-width: 1000px) {
+    .memories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .memories-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+
+.final-line {
+    margin-top: 150px;
+    font-size: 2rem;
+    letter-spacing:8px;
+    color: #ffffff;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInLove 2s ease forwards;
+    animation-delay: 0.5s;
+    text-shadow: 0 0 20px rgba(245, 2, 225, 0.6);
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+
+}
+
+@keyframes fadeInLove {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
